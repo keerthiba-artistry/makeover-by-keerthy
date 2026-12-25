@@ -581,7 +581,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/intro1.mp4" autoplay muted loop playsinline disablePictureInPicture preload="metadata"
+                                <video data-src="Video/intro1.mp4" muted loop playsinline disablePictureInPicture preload="none"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
                         </div>
@@ -594,7 +594,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/Henna.mp4" autoplay muted loop playsinline disablePictureInPicture preload="metadata"
+                                <video data-src="Video/Henna.mp4" muted loop playsinline disablePictureInPicture preload="none"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
                         </div>
@@ -606,7 +606,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/MakeUpVideo.mp4" autoplay muted loop playsinline disablePictureInPicture preload="metadata"
+                                <video data-src="Video/MakeUpVideo.mp4" muted loop playsinline disablePictureInPicture preload="none"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
                         </div>
@@ -618,7 +618,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/keerthy_photoshoot.mp4" autoplay muted loop playsinline
+                                <video data-src="Video/keerthy_photoshoot.mp4" autoplay muted loop playsinline
                                     preload="metadata"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
@@ -632,7 +632,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/Book_Appoinment.MP4" autoplay muted loop playsinline
+                                <video data-src="Video/Book_Appoinment.MP4" autoplay muted loop playsinline
                                     preload="metadata"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
@@ -646,7 +646,7 @@
                         <div
                             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-amber-500 via-yellow-300 to-amber-600 shadow-xl card-3d-tilt">
                             <div class="w-full h-full rounded-full overflow-hidden bg-black">
-                                <video src="Video/C20231002_9975.MP4" autoplay muted loop playsinline disablePictureInPicture preload="metadata"
+                                <video data-src="Video/C20231002_9975.MP4" muted loop playsinline disablePictureInPicture preload="none"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"></video>
                             </div>
                         </div>
@@ -799,6 +799,29 @@
 
 
 
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const reelSection = document.getElementById('video-reels');
+                if (!reelSection) return;
+                const videos = reelSection.querySelectorAll('video[data-src]');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        videos.forEach((v) => {
+                            if (entry.isIntersecting) {
+                                if (!v.src) {
+                                    v.src = v.dataset.src;
+                                }
+                                v.play().catch(() => {});
+                            } else {
+                                v.pause();
+                            }
+                        });
+                    });
+                }, { rootMargin: '200px 0px' });
+                observer.observe(reelSection);
+            });
+        </script>
 
         <!-- Portfolio Showcase Section -->
         <section id="portfolio" class="py-24 bg-white relative">
